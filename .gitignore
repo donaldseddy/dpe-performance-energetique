@@ -4,8 +4,9 @@ __pycache__/
 *$py.class
 
 # C extensions
-*.so
-
+*.so*
+# data files
+data/
 # Distribution / packaging
 .Python
 build/
@@ -218,3 +219,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Logs
+logs
+*.log
