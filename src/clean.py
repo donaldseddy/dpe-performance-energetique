@@ -8,7 +8,8 @@ log = logging.getLogger(__name__)
 
 
 def clean(df: pd.DataFrame) -> pd.DataFrame:
-    """Nettoyage du notebook §2.1-2.3 (périmètre, fuites, doublons, valeurs absurdes)."""
+    """ Nettoyage initial des données brutes : colonnes, types, doublons, valeurs absurdes, conversion numérique."""
+
     missing = set(C.COLUMNS) - set(df.columns)
     if missing:
         raise ValueError(f"Colonnes manquantes : {sorted(missing)}")

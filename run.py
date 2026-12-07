@@ -20,10 +20,15 @@ def setup_logging():
     fichier = RotatingFileHandler(C.LOGS / "pipeline.log", maxBytes=5_000_000,
                                   backupCount=3, encoding="utf-8")
     console = logging.StreamHandler()
+    root = logging.getLogger()
+    for h in root.handlers[:]:      # retire les handlers déjà présents
+        root.removeHandler(h)
     for h in (fichier, console):
         h.setFormatter(fmt)
-    logging.basicConfig(level=logging.INFO, handlers=[fichier, console])
-    logging.captureWarnings(True)  # les warnings sklearn/shap vont aussi dans le fichier
+        root.addHandler(h)
+    root.setLevel(logging.INFO)
+    logging.captureWarnings(True)
+    logging.getLogger("run").info("Fichier de log : %s", C.LOGS / "pipeline.log")
 
 
 setup_logging()
